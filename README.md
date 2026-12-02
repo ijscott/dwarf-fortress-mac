@@ -6,9 +6,10 @@ One-command installer for **Dwarf Fortress** on macOS with Steam Premium graphic
 
 ## What you get
 
+- ✅ Dwarf Fortress 53.17
 - ✅ Steam Premium graphics (graphical tilesets, creature sprites, UI art)
 - ✅ Steam Premium audio (full soundtrack, SFX, ambience)
-- ✅ DFHack 53.16-r1.1
+- ✅ DFHack 53.17-r1
 - ✅ Double-clickable `Dwarf Fortress.app`
 - ✅ Settings → Done works (no crash)
 
