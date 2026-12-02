@@ -33,9 +33,9 @@ GAME_DIR="$INSTALL_DIR/game"
 WINE_DIR="$INSTALL_DIR/wine"
 APP_PATH="$HOME/Applications/Dwarf Fortress.app"
 
-DF_VERSION="53_16"
+DF_VERSION="53_17"
 DF_CLASSIC_URL="https://www.bay12games.com/dwarves/df_${DF_VERSION}_win.zip"
-DFHACK_VERSION="53.16-r1.1"
+DFHACK_VERSION="53.17-r1"
 DFHACK_URL="https://github.com/DFHack/dfhack/releases/download/${DFHACK_VERSION}/dfhack-${DFHACK_VERSION}-Windows-64bit.zip"
 
 STEAM_APP_ID="975370"
@@ -74,7 +74,7 @@ check_prerequisites() {
     # SteamCMD
     if ! command -v steamcmd &>/dev/null; then
         info "Installing SteamCMD via Homebrew..."
-        brew install --cask --no-quarantine steamcmd
+        brew install --cask steamcmd
     fi
     ok "SteamCMD"
 
@@ -86,7 +86,7 @@ check_prerequisites() {
     if [[ ! -x "$WHISKY_WINE" ]]; then
         info "Installing Game Porting Toolkit via Homebrew (~1.3 GB)..."
         brew tap gcenx/wine 2>/dev/null || true
-        brew install --cask --no-quarantine gcenx/wine/game-porting-toolkit
+        brew install --cask gcenx/wine/game-porting-toolkit
     fi
     xattr -cr "/Applications/Game Porting Toolkit.app" 2>/dev/null || true
     ok "Wine (Game Porting Toolkit)"
