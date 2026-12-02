@@ -484,8 +484,11 @@ verify_installation() {
     # Wine bottle
     if [[ -f "$WINE_DIR/system.reg" ]]; then
         ok "Wine bottle"
+    elif [[ -d "$WINE_DIR/drive_c/windows/system32" ]]; then
+        info "Wine bottle prepared. Wine will initialise it on first launch."
     else
-        warn "MISSING: Wine bottle"; ((errors++))
+        warn "MISSING: Wine bottle"
+        errors=$((errors + 1))
     fi
 
     # App bundle
