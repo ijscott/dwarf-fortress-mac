@@ -400,6 +400,9 @@ if [[ ! -f "\$WINE_DIR/system.reg" ]]; then
     sleep 3
 fi
 
+export DFHACK_DISABLE_CONSOLE=1
+export WINEDLLOVERRIDES="\${WINEDLLOVERRIDES};conhost.exe="
+
 exec "\$WINE" "Dwarf Fortress.exe" >> /tmp/df_launch.log 2>&1
 LAUNCHEOF
     chmod +x "$APP_PATH/Contents/MacOS/DwarfFortress"
