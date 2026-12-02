@@ -231,8 +231,13 @@ install_game_files() {
 
     # Steam Windows binary (replaces Classic binary)
     info "Installing Steam Windows binary..."
-    cp "$DEPOT_WINDOWS_PATH/Dwarf Fortress.exe" "$GAME_DIR/Dwarf Fortress.exe"
-    cp "$DEPOT_WINDOWS_PATH/fmod.dll"            "$GAME_DIR/fmod.dll"
+    cp "$DEPOT_WINDOWS_PATH/Dwarf Fortress.exe" "$GAME_DIR/"
+
+    local dll
+    for dll in "$DEPOT_WINDOWS_PATH"/*.dll; do
+        [[ "${dll##*/}" == steam_api64.dll ]] && continue
+        cp "$dll" "$GAME_DIR/"
+    done
 
     # Graphics + init defaults
     info "Installing Steam Premium graphics..."
